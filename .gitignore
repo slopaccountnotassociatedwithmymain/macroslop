@@ -1,0 +1,27 @@
+# Gradle & Kotlin
+.gradle/
+build/
+.kotlin/
+out/
+
+# Local binary dependencies
+.libs/
+
+# Fabric / Minecraft run artifacts
+run/
+logs/
+crash-reports/
+
+# Local docs / notes
+REFACTOR_PLAN.md
+
+# IDE & OS
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+*.swp
+*.swo
+*~

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "macroslop",
+  "version": "${version}",
+  "name": "Macroslop",
+  "description": "Smooth camera glides, radial preset wheel, key holder, step & recorded macros, SkyBlock mining/fishing automation, Speedrun timer, HUD editor, and in-mod keybinds.",
+  "authors": ["macroslop"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.macroslop.MacroslopClient"
+    ],
+    "modmenu": [
+      "com.macroslop.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "macroslop.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "polycompose": ">=3.0.0",
+    "fabric-language-kotlin": ">=1.14.0"
+  }
+}

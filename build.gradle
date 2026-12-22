@@ -1,0 +1,56 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'org.jetbrains.kotlin.jvm' version '2.5.0'
+	id 'org.jetbrains.kotlin.plugin.compose' version '2.5.0'
+}
+
+version = project.version
+group = project.group
+
+base {
+	archivesName = 'macroslop'
+}
+
+repositories {
+	maven {
+		url = uri("${System.getProperty('user.home')}/.local/share/atlauncher/libraries")
+	}
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	compileOnly files("${System.getProperty('user.home')}/.local/share/atlauncher/instances/OneClientHypixelSkyBlockModpackClient/mods/modmenu-21.0.3.jar")
+	compileOnly fileTree(dir: '.libs/polycompose', include: ['*.jar'])
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+	compilerOptions {
+		jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25)
+	}
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.base.archivesName.get()}" }
+	}
+}
