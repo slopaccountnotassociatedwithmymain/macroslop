@@ -5,7 +5,7 @@
   "name": "Macroslop",
   "description": "Smooth camera glides, radial preset wheel, key holder, step & recorded macros, SkyBlock mining/fishing automation, Speedrun timer, HUD editor, and in-mod keybinds.",
   "authors": ["macroslop"],
-  "license": "MIT",
+  "license": "WTFPL",
   "environment": "client",
   "entrypoints": {
     "client": [
